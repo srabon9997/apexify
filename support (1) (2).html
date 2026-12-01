@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#065f46">
+<title>Apexify Support</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--g1:#10b981;--g2:#047857;--gd:#064e3b;--warn:#d97706;--bad:#dc2626;--ok:#059669;--blue:#2563eb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 50% -120px,#c9efe0 0,transparent 70%),var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+.hidden{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+svg{flex:none;display:block}
+
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lcard{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 24px;box-shadow:0 30px 60px -30px rgba(4,120,87,.45)}
+.logo{width:56px;height:56px;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--g1),var(--gd));box-shadow:0 14px 26px -12px rgba(4,120,87,.7)}
+.lcard h1{text-align:center;font-size:21px;font-weight:800}
+.lcard p.s{text-align:center;color:var(--mute);font-size:13px;margin:4px 0 22px}
+label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:0 0 6px;letter-spacing:.02em}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font:inherit;font-size:15px;color:var(--ink);background:#fff;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--g1);box-shadow:0 0 0 4px rgba(16,185,129,.14)}
+textarea{resize:vertical;min-height:96px}
+.f{margin-bottom:14px}
+.btn{border:0;border-radius:13px;padding:13px 18px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 12px 22px -14px rgba(4,120,87,.8);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.block{width:100%}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.err{color:var(--bad);font-size:13px;font-weight:600;margin-top:10px;min-height:18px}
+.spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* top */
+.top{position:sticky;top:0;z-index:5;background:rgba(238,243,241,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 0;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px}
+.top .logo{width:40px;height:40px;border-radius:13px;margin:0;box-shadow:none}
+.top b{font-size:16px;display:block;line-height:1.2}
+.top small{font-size:11.5px;color:var(--mute)}
+.ro{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--g2);background:#d1fae5;border:1px solid #a7f3d0;padding:6px 11px;border-radius:99px;white-space:nowrap}
+.out{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--mute)}
+
+/* search */
+.search{display:flex;gap:10px;margin-bottom:6px}
+.search input{flex:1}
+.hint{font-size:12px;color:var(--mute);margin:0 2px 18px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 24px -22px rgba(15,23,42,.5);animation:up .3s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h3{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.av{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:21px;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--g1),var(--gd))}
+.who h2{font-size:18px;font-weight:800}
+.who .m{font-size:12.5px;color:var(--mute);margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:#d1fae5;color:#047857}.chip.warn{background:#fef3c7;color:#b45309}.chip.bad{background:#fee2e2;color:#b91c1c}.chip.gray{background:#f1f5f9;color:#475569}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.kv span{display:block;font-size:11px;color:var(--mute);font-weight:700;margin-bottom:3px}
+.kv b{font-size:15.5px;word-break:break-word}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.tile{border-radius:18px;padding:16px;color:#fff;position:relative;overflow:hidden}
+.tile:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+.tile span{font-size:12px;font-weight:700;opacity:.92}
+.tile b{display:block;font-size:26px;font-weight:800;margin:4px 0 2px;letter-spacing:-.02em}
+.tile small{font-size:12px;opacity:.92}
+.t1{background:linear-gradient(145deg,#10b981,#047857)}
+.t2{background:linear-gradient(145deg,#f59e0b,#b45309)}
+.t3{background:linear-gradient(145deg,#ef4444,#991b1b)}
+.tabs{display:flex;gap:6px;background:#f1f5f9;border-radius:14px;padding:4px;margin-bottom:12px}
+.tab{flex:1;border:0;background:none;padding:10px 6px;border-radius:11px;font:inherit;font-size:13.5px;font-weight:700;color:var(--mute);cursor:pointer}
+.tab.on{background:#fff;color:var(--g2);box-shadow:0 4px 12px -6px rgba(15,23,42,.4)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th{background:#f8fafc;text-align:left;padding:10px 12px;font-size:11.5px;color:var(--mute);font-weight:800;white-space:nowrap}
+td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr.lock td{background:#fff7ed}
+.mute{color:var(--mute);font-size:12px}
+.empty{text-align:center;color:var(--mute);padding:26px 10px;font-size:14px}
+.ok-msg{background:#d1fae5;color:#047857;border:1px solid #a7f3d0;border-radius:13px;padding:12px 14px;font-weight:700;font-size:14px;margin-top:12px}
+.row2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.row2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- লগইন -->
+<div class="login" id="loginView">
+  <div class="lcard">
+    <div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <h1>Apexify Support</h1>
+    <p class="s">শুধু অনুমোদিত সাপোর্ট স্টাফদের জন্য</p>
+    <div class="f"><label>ইমেইল</label><input id="em" type="email" autocomplete="username" placeholder="staff@example.com"></div>
+    <div class="f"><label>পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <button class="btn block" id="loginBtn">লগইন</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+
+<!-- মূল পেজ -->
+<div class="wrap hidden" id="appView">
+  <div class="top"><div class="in">
+    <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <div><b>Apexify Support</b><small id="who"></small></div>
+    <span class="ro"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/></svg>শুধু দেখা</span>
+    <button class="out" id="outBtn">লগআউট</button>
+  </div></div>
+
+  <div class="search">
+    <input id="q" placeholder="ইউজার আইডি, ফোন বা ইমেইল লিখুন" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="btn" id="searchBtn">খুঁজুন</button>
+  </div>
+  <div class="hint">এখান থেকে কিছু বদলানো যায় না — শুধু তথ্য দেখা ও সমস্যার রিপোর্ট পাঠানো যায়।</div>
+  <div class="err" id="searchErr" style="margin:-8px 0 12px"></div>
+
+  <div id="result"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, browserSessionPersistence, setPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, addDoc, collection, query, where, orderBy, limit, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyAsgY94h_T5QzUMeLtUiLh1zSkOGipysUg", authDomain: "apexify-242a5.firebaseapp.com", projectId: "apexify-242a5",
+  storageBucket: "apexify-242a5.firebasestorage.app", messagingSenderId: "158672081372", appId: "1:158672081372:web:6ddbf3d7e3fc3a581cff19"
+});
+const auth = getAuth(app), db = getFirestore(app);
+try{ await setPersistence(auth, browserSessionPersistence); }catch(e){}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '৳' + Number(n||0).toLocaleString('en-US');
+const dt = v => { if(!v) return '—'; const d=new Date(v); return isNaN(d)?'—':d.toLocaleString('en-GB',{timeZone:'Asia/Dhaka',day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}); };
+const hoursSince = v => v ? (Date.now()-new Date(v).getTime())/36e5 : 0;
+const CATS = ['ডিপোজিট সমস্যা','উইথড্র সমস্যা','ব্যালেন্স কম/বেশি দেখাচ্ছে','লগইন / অ্যাকাউন্ট সমস্যা','প্যাকেজ / সাবস্ক্রিপশন সমস্যা','টাস্ক সমস্যা','Micro Job সমস্যা','Gmail সার্ভিস সমস্যা','রেফার / বোনাস সমস্যা','স্যালারি সমস্যা','বিকাশ / নগদ নম্বর সমস্যা','অ্যাপ লোড / টেকনিক্যাল সমস্যা','অন্যান্য'];
+const STATUS = {pending:['warn','পেন্ডিং'],approved:['ok','সম্পন্ন'],rejected:['bad','বাতিল'],active:['ok','সক্রিয়'],inactive:['gray','নিষ্ক্রিয়']};
+const chip = s => { const k=String(s||'pending').toLowerCase(); const m=STATUS[k]||['gray',esc(s||'—')]; return `<span class="chip ${m[0]}">${m[1]}</span>`; };
+
+let staffName = '';
+
+function showLogin(msg){ $('appView').classList.add('hidden'); $('loginView').classList.remove('hidden'); $('loginErr').textContent = msg||''; }
+function showApp(){ $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden'); }
+function btnBusy(b, on, txt){ if(on){ b.dataset.t=b.innerHTML; b.disabled=true; b.innerHTML='<span class="spin"></span>'; } else { b.disabled=false; b.innerHTML = txt || b.dataset.t || b.innerHTML; } }
+function errText(e){
+  const m = String(e && (e.message||e.details) || e || '');
+  if(m.includes('not-staff')) return 'আপনার অ্যাকাউন্টে সাপোর্ট অনুমতি নেই।';
+  if(m.includes('query-short')) return 'কমপক্ষে ৩ অক্ষর লিখুন।';
+  if(m.includes('user-not-found')) return 'এই আইডির কোনো ইউজার পাওয়া যায়নি।';
+  if(m.includes('too-many')) return 'অনেক বেশি রিপোর্ট পাঠানো হয়েছে, কিছুক্ষণ পর চেষ্টা করুন।';
+  if(m.includes('category-required')) return 'সমস্যার কারণ বেছে নিন।';
+  if(/permission-denied|insufficient permissions/i.test(m)) return 'অনুমতি নেই বা ডেটা ইনডেক্স তৈরি হয়নি।';
+  if(/fetch|network/i.test(m)) return 'ইন্টারনেট সংযোগে সমস্যা, আবার চেষ্টা করুন।';
+  return 'সমস্যা হয়েছে: ' + m;
+}
+
+/* ---- লগইন ---- */
+async function afterLogin(user){
+  // স্টাফ কি না যাচাই: একটি ফাঁকা অনুসন্ধান 'query-short' দেয় (স্টাফ), নইলে 'not-staff'
+  const ok = String(user.email||'').toLowerCase() === 'srabonroy99@gmail.com';
+  if(!ok){ await signOut(auth); showLogin('এই অ্যাকাউন্টে সাপোর্ট অনুমতি নেই।'); return; }
+  $('who').textContent = user.email || '';
+  showApp(); $('q').focus();
+}
+$('loginBtn').onclick = async ()=>{
+  const b=$('loginBtn'); $('loginErr').textContent='';
+  const email=$('em').value.trim(), password=$('pw').value;
+  if(!email||!password){ $('loginErr').textContent='ইমেইল ও পাসওয়ার্ড দিন।'; return; }
+  btnBusy(b,true);
+  let user;
+  try{ user = (await signInWithEmailAndPassword(auth, email, password)).user; }
+  catch(error){ btnBusy(b,false,'লগইন'); $('loginErr').textContent = /invalid|wrong|user-not-found/i.test(error.code||'') ? 'ইমেইল বা পাসওয়ার্ড ভুল।' : errText(error); return; }
+  btnBusy(b,false,'লগইন');
+  afterLogin(user);
+};
+$('pw').addEventListener('keydown',e=>{ if(e.key==='Enter') $('loginBtn').click(); });
+$('outBtn').onclick = async ()=>{ await signOut(auth); $('result').innerHTML=''; $('q').value=''; showLogin(); };
+const __un = onAuthStateChanged(auth, u=>{ __un(); if(u) afterLogin(u); else showLogin(); });
+
+/* ---- খোঁজা ---- */
+let cur = null, tab = 'wd';
+async function search(){
+  const q = $('q').value.trim(); $('searchErr').textContent='';
+  if(q.length<3){ $('searchErr').textContent='কমপক্ষে ৩ অক্ষর লিখুন।'; return; }
+  const b=$('searchBtn'); btnBusy(b,true);
+  let data = null, error = null;
+  try{ data = await lookupUser(q); }catch(e){ error = e; }
+  btnBusy(b,false,'খুঁজুন');
+  if(error){
+    const t = errText(error), el = $('searchErr');
+    const m = t.match(/https:\/\/console\.firebase\.google\.com\S+/);
+    if(m){ el.innerHTML = ''; const a = document.createElement('a'); a.href = m[0]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '👉 এখানে ক্লিক করে ইনডেক্স তৈরি করুন (তারপর Create চাপুন)'; a.style.cssText = 'font-weight:700;text-decoration:underline'; el.appendChild(a); }
+    else el.textContent = t;
+    return;
+  }
+  if(!data || !data.found){ $('result').innerHTML=''; $('searchErr').textContent='এই আইডির কোনো ইউজার পাওয়া যায়নি।'; cur=null; return; }
+  cur = data; tab='wd'; render();
+}
+$('searchBtn').onclick = search;
+$('q').addEventListener('keydown',e=>{ if(e.key==='Enter') search(); });
+
+/* খুব কম রিড: ১ টা ইউজার (সর্বোচ্চ ৩ বার চেষ্টা) + সর্বশেষ ৪০ উইথড্র + ২০ ডিপোজিট + ২০ লেনদেন */
+async function lookupUser(q){
+  const U = collection(db,'users'); let snap = null;
+  const tries = [where('userId','==',q.toUpperCase()), where('phone','==',q.replace(/[\s\-]/g,'')), where('email','==',q.toLowerCase())];
+  for(const w of tries){ const r = await getDocs(query(U, w, limit(1))); if(!r.empty){ snap = r.docs[0]; break; } }
+  if(!snap) return {found:false};
+  const uid = snap.id, p = snap.data();
+  const rows = async (col, n) => (await getDocs(query(collection(db,col), where('uid','==',uid), orderBy('createdAt','desc'), limit(n)))).docs
+        .map(d=>({id:d.id, createdAt: d.data().createdAt && d.data().createdAt.toMillis ? d.data().createdAt.toMillis() : null, data:d.data()}));
+  const [withdrawals, deposits, transactions] = await Promise.all([rows('withdrawalRequests',40), rows('depositRequests',20), rows('transactions',20)]);
+  const sum = {approvedAmount:0, approvedCount:0, pendingAmount:0, pendingCount:0, lockedAmount:0, lockedCount:0, rejectedCount:0};
+  withdrawals.forEach(r=>{
+    const st = String(r.data.status||'pending').toLowerCase(), a = Number(r.data.amount||0);
+    if(st==='approved'){ sum.approvedAmount+=a; sum.approvedCount++; }
+    else if(st==='rejected'){ sum.rejectedCount++; }
+    else { sum.pendingAmount+=a; sum.pendingCount++; if(hoursSince(r.createdAt)>=24){ sum.lockedAmount+=a; sum.lockedCount++; } }
+  });
+  return {found:true, profile:{...p, createdAt: p.createdAt && p.createdAt.toMillis ? p.createdAt.toMillis() : null}, summary:sum, withdrawals, deposits, transactions};
+}
+
+function kv(label, val){ return `<div class="kv"><span>${label}</span><b>${val}</b></div>`; }
+
+function render(){
+  const p = cur.profile, s = cur.summary;
+  const verified = v => v ? '<span class="chip ok">ভেরিফাইড</span>' : '<span class="chip gray">ভেরিফাই নয়</span>';
+  const st = p.banned ? '<span class="chip bad">ব্যান</span>' : chip(p.status||'active');
+  const html = `
+  <div class="card">
+    <div class="who"><div class="av">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</div>
+      <div><h2>${esc(p.name||'—')} ${st}</h2><div class="m">ID: <b>${esc(p.userId||'—')}</b> · ${esc(p.phone||'—')} · ${esc(p.email||'')}</div></div></div>
+    <div class="grid">
+      ${kv('মেইন ব্যালেন্স', money(p.mainBalance))}
+      ${kv('ডিপোজিট ব্যালেন্স', money(p.depositBalance))}
+      ${kv('স্যালারি ব্যালেন্স', money(p.salaryBalance))}
+      ${kv('রেফার ব্যালেন্স', money(p.referralBalance))}
+      ${kv('বিকাশ', esc(p.bkashNumber||'—')+' '+(p.bkashNumber?verified(p.bkashVerified):''))}
+      ${kv('নগদ', esc(p.nagadNumber||'—')+' '+(p.nagadNumber?verified(p.nagadVerified):''))}
+      ${kv('প্যাকেজ কেনা', p.hasPurchasedPackage?'হ্যাঁ':'না')}
+      ${kv('জয়েন', dt(p.createdAt))}
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile t1"><span>মোট উইথড্র (সম্পন্ন)</span><b>${money(s.approvedAmount)}</b><small>${s.approvedCount} টি রিকোয়েস্ট</small></div>
+    <div class="tile t2"><span>পেন্ডিং উইথড্র</span><b>${money(s.pendingAmount)}</b><small>${s.pendingCount} টি রিকোয়েস্ট</small></div>
+    <div class="tile t3"><span>🔒 ২৪ ঘণ্টা পার (লক)</span><b>${money(s.lockedAmount)}</b><small>${s.lockedCount} টি রিকোয়েস্ট · বাতিল ${s.rejectedCount} টি</small></div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab ${tab==='wd'?'on':''}" data-t="wd">উইথড্র (${cur.withdrawals.length})</button>
+      <button class="tab ${tab==='dp'?'on':''}" data-t="dp">ডিপোজিট (${cur.deposits.length})</button>
+      <button class="tab ${tab==='tx'?'on':''}" data-t="tx">লেনদেন (${cur.transactions.length})</button>
+    </div>
+    <div id="tabBody">${tabBody()}</div>
+  </div>
+
+  <div class="card" id="reportCard">
+    <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h13l-2 5 2 5H6"/></svg>সমস্যার রিপোর্ট পাঠান</h3>
+    <div class="row2">
+      <div class="f"><label>ইউজার আইডি</label><input id="rUid" value="${esc(p.userId||'')}" readonly></div>
+      <div class="f"><label>সমস্যার কারণ</label><select id="rCat"><option value="">— বেছে নিন —</option>${CATS.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
+    </div>
+    <div class="f"><label>বিস্তারিত (ঐচ্ছিক)</label><textarea id="rNote" maxlength="1000" placeholder="ইউজার কী সমস্যা জানিয়েছে লিখুন…"></textarea></div>
+    <button class="btn block" id="rBtn">রিপোর্ট জমা দিন</button>
+    <div class="err" id="rErr"></div><div id="rOk"></div>
+  </div>`;
+  $('result').innerHTML = html;
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; render(); window.scrollTo({top:$('result').offsetTop+260}); });
+  $('rBtn').onclick = submitReport;
+}
+
+function tabBody(){
+  if(tab==='wd'){
+    if(!cur.withdrawals.length) return '<div class="empty">কোনো উইথড্র নেই</div>';
+    return `<div class="tw"><table><thead><tr><th>তারিখ</th><th>পরিমাণ</th><th>নিট</th><th>ওয়ালেট</th><th>স্ট্যাটাস</th></tr></thead><tbody>${cur.withdrawals.map(r=>{
+      const d=r.data||{}, pend=(d.status||'pending')==='pending', h=hoursSince(r.createdAt), lock=pend&&h>=24;
+      return `<tr class="${lock?'lock':''}"><td>${dt(r.createdAt)}<div class="mute">${Math.floor(h)} ঘণ্টা আগে</div></td>
+        <td><b>${money(d.amount)}</b></td><td>${d.netAmount!=null?money(d.netAmount):'—'}</td>
+        <td>${esc(d.walletType||'—')}<div class="mute">${esc(d.walletNumber||'')}</div></td>
+        <td>${chip(d.status)} ${lock?'<span class="chip bad">🔒 ২৪ঘ+ লক</span>':''}</td></tr>`; }).join('')}</tbody></table></div>`;
+  }
+  if(tab==='dp'){
+    if(!cur.deposits.length) return '<div class="empty">কোনো ডিপোজিট নেই</div>';
+    return `<div class="tw"><table><thead><tr><th>তারিখ</th><th>পরিমাণ</th><th>মাধ্যম</th><th>সেন্ডার / TrxID</th><th>স্ট্যাটাস</th></tr></thead><tbody>${cur.deposits.map(r=>{
+      const d=r.data||{};
+      return `<tr><td>${dt(r.createdAt)}</td><td><b>${money(d.amount)}</b></td><td>${esc(d.method||'—')}</td>
+        <td>${esc(d.senderNumber||'—')}<div class="mute">${esc(d.transactionId||'')}</div></td><td>${chip(d.status)}</td></tr>`; }).join('')}</tbody></table></div>`;
+  }
+  if(!cur.transactions.length) return '<div class="empty">কোনো লেনদেন নেই</div>';
+  return `<div class="tw"><table><thead><tr><th>তারিখ</th><th>বিবরণ</th><th>ধরন</th><th>পরিমাণ</th></tr></thead><tbody>${cur.transactions.map(r=>{
+    const d=r.data||{}, a=Number(d.amount||0);
+    return `<tr><td>${dt(r.createdAt)}</td><td>${esc(d.title||'—')}</td><td>${esc(d.type||'—')}</td><td><b style="color:${a<0?'var(--bad)':'var(--ok)'}">${a<0?'−':'+'}${money(Math.abs(a))}</b></td></tr>`; }).join('')}</tbody></table></div>`;
+}
+
+async function submitReport(){
+  const cat=$('rCat').value, note=$('rNote').value.trim(); $('rErr').textContent=''; $('rOk').innerHTML='';
+  if(!cat){ $('rErr').textContent='সমস্যার কারণ বেছে নিন।'; return; }
+  const b=$('rBtn'); btnBusy(b,true);
+  let error = null;
+  try{ await addDoc(collection(db,'supportReports'), {staffUid:auth.currentUser.uid, staffEmail:auth.currentUser.email||'', userId:cur.profile.userId||'', userName:cur.profile.name||'', category:cat, note, status:'pending', createdAt:serverTimestamp()}); }
+  catch(e){ error = e; }
+  btnBusy(b,false,'রিপোর্ট জমা দিন');
+  if(error){ $('rErr').textContent = errText(error); return; }
+  $('rCat').value=''; $('rNote').value='';
+  $('rOk').innerHTML='<div class="ok-msg">✓ রিপোর্ট জমা হয়েছে — অ্যাডমিন প্যানেলে পৌঁছে গেছে।</div>';
+}
+</script>
+</body>
+</html>
